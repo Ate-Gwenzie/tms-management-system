@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Enrollment extends Model
 {
@@ -25,5 +26,10 @@ class Enrollment extends Model
     public function client(): BelongsTo
     {
         return $this->belongsTo(User::class, 'client_id', 'user_id');
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class, 'event_id', 'event_id');
     }
 }

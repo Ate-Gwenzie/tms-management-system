@@ -11,14 +11,16 @@ class Event extends Model
     protected $primaryKey = 'event_id';
     public $timestamps = false;
 
-    protected $fillable = [
+   protected $fillable = [
         'type_id', 
         'title', 
         'description', 
         'instructor_id', 
         'instructor_role_id', 
         'capacity', 
-        'status'
+        'status',
+        'certificate_pdf',      // Added
+        'digital_signature'     // Added
     ];
 
     public function eventType(): BelongsTo
@@ -28,8 +30,6 @@ class Event extends Model
 
     public function instructor(): BelongsTo
     {
-        // Removed the $this->instructor_role_id bug because relationship models 
-        // can't reference instance properties ($this) cleanly inside eager loading loops
         return $this->belongsTo(User::class, 'instructor_id', 'user_id');
     }
 
@@ -42,4 +42,10 @@ class Event extends Model
     {
         return $this->hasMany(Enrollment::class, 'event_id', 'event_id');
     }
+
+    // Add this alongside your other relationship methods inside app/Models/Event.php
+public function materials(): \Illuminate\Database\Eloquent\Relations\HasMany
+{
+    return $this->hasMany(Material::class, 'event_id', 'event_id');
+}
 }

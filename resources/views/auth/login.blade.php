@@ -3,45 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TMS | Log In</title>
+    <title>TSM | Sign In</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkSlate: '#082020',
+                        mutedTeal: '#5EAFBF',
+                        iceBlue: '#DDF2F7',
+                        softOrange: '#E57A44',
+                        terracotta: '#D1432A',
+                        deepOcean: '#0C4A60',
+                        slateGray: '#5B7582',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="bg-gray-50 font-sans antialiased min-h-screen flex items-center justify-center p-4">
+<body class="bg-white font-sans antialiased text-gray-900 min-h-screen flex flex-col justify-between">
 
-    <div class="max-w-md w-full bg-white rounded-2xl shadow-sm border border-gray-200 p-8 space-y-6">
-        <div class="text-center space-y-2">
-            <a href="/" class="inline-block"><img src="/images/logo.png" alt="Logo" class="h-12 w-auto mx-auto object-contain"></a>
-            <h2 class="text-2xl font-bold text-gray-900">Sign in to your account</h2>
-            <p class="text-sm text-gray-500">Welcome back to the Training Management System</p>
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center w-full">
+        <a href="{{ route('landing') }}" class="flex items-center gap-3 group">
+            <img src="{{ asset('images/logo.png') }}" 
+                 alt="Global Seminar App Logo" 
+                 class="h-9 w-auto object-contain">
+            
+            <span class="text-2xl font-black tracking-wider text-deepOcean group-hover:text-softOrange transition">
+                TSM SYSTEM
+            </span>
+        </a>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+        <div class="max-w-md w-full space-y-8 bg-white border border-gray-100 p-8 sm:p-10 rounded-2xl shadow-sm">
+            
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-extrabold text-darkSlate tracking-tight">
+                    Welcome Back
+                </h2>
+                <p class="text-sm text-slateGray">
+                    Sign in to your Training Management System account
+                </p>
+            </div>
+
+            <form class="mt-8 space-y-6" action="{{ url('/login') }}" method="POST">
+    @csrf @if ($errors->has('email'))
+        <div class="p-4 mb-4 text-sm text-red-800 rounded-xl bg-red-50 border border-red-100" role="alert">
+            {{ $errors->first('email') }}
+        </div>
+    @endif
+
+    <div class="space-y-4">
+        <div>
+            <label for="email" class="block text-sm font-semibold text-darkSlate">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" required 
+                class="mt-1 block w-full px-4 py-3 rounded-xl bg-white border border-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-softOrange focus:border-transparent transition text-sm" 
+                placeholder="name@example.com">
         </div>
 
-        @if ($errors->any())
-            <div class="bg-red-50 text-red-600 p-3 rounded-lg text-sm space-y-1">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
+        <div>
+            <div class="flex justify-between items-center">
+                <label for="password" class="block text-sm font-semibold text-darkSlate">Password</label>
+                <a href="#" class="text-xs font-semibold text-deepOcean hover:text-softOrange transition">Forgot password?</a>
             </div>
-        @endif
+            <input id="password" name="password" type="password" autocomplete="current-password" required 
+                class="mt-1 block w-full px-4 py-3 rounded-xl bg-white border border-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-softOrange focus:border-transparent transition text-sm" 
+                placeholder="••••••••">
+        </div>
+    </div>
 
-        <form action="/login" method="POST" class="space-y-4">
-    @csrf
-    <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-        <input type="email" name="email" id="email" value="{{ old('email') }}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm">
+    <div class="flex items-center">
+        <input id="remember_me" name="remember" type="checkbox" 
+            class="h-4 w-4 text-deepOcean focus:ring-softOrange border-gray-300 rounded">
+        <label for="remember_me" class="ml-2 block text-sm font-medium text-slateGray select-none">
+            Keep me logged in on this device
+        </label>
     </div>
 
     <div>
-        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-        <input type="password" name="password" id="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm">
+        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-deepOcean hover:bg-softOrange focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-softOrange transition duration-150 ease-in-out cursor-pointer">
+            Log In
+        </button>
     </div>
-
-    <button type="submit" class="w-full bg-teal-600 text-white font-semibold py-2 rounded-lg">Log In</button>
 </form>
 
-        <p class="text-center text-sm text-gray-500 pt-2">
-            Don't have an account? <a href="/register" class="text-teal-600 font-semibold hover:underline">Create an account</a>
-        </p>
-    </div>
+            <div class="text-center pt-2">
+                <p class="text-sm text-slateGray">
+                    New Here? 
+                    <a href="{{ route('register') }}" class="font-bold text-deepOcean hover:text-softOrange transition">Create an account</a>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-6 text-center text-xs text-slateGray border-t border-gray-50 bg-white">
+        &copy; 2026 Training Management System (TMS ADMIN). All rights reserved.
+    </footer>
 
 </body>
 </html>

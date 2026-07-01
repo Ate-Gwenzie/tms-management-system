@@ -2,43 +2,44 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+// CRUCIAL: Make sure this exact import string is used at the top
+use Illuminate\Foundation\Auth\User as Authenticatable; 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class User extends Authenticatable
+// CHANGED: Your class MUST extend Authenticatable, not standard Model
+class User extends Authenticatable 
 {
-    use HasFactory, Notifiable;
-
-    public $timestamps = false;
-
-    // 1. ADD THIS LINE (Change 'user_id' to your actual primary key column name if it is different)
-    protected $primaryKey = 'user_id'; 
+    protected $primaryKey = 'user_id';
+    public $timestamps = false; 
 
     protected $fillable = [
-        'first_name',
-        'last_name',
-        'email',
-        'password_hash',
-        'role_id',
+        'role_id', 
+        'first_name', 
+        'last_name', 
+        'email', 
+        'password_hash', 
+        'phone', 
+        'is_active'
     ];
 
-    protected $hidden = [
-        'password_hash',
-        'remember_token',
-    ];
+    protected $hidden = ['password_hash']; 
 
-    public function getAuthPasswordName()
-    {
-        return 'password_hash';
-    }
-
-    public function getAuthPassword(): string
+    /**
+     * Overriding this tells Laravel to look at 'password_hash' instead of 'password'
+     */
+    public function getAuthPassword()
     {
         return $this->password_hash;
     }
 
-    public function getRememberToken() { return null; }
-    public function setRememberToken($value) {}
-    public function getRememberTokenName() { return ''; }
+    public function role(): BelongsTo
+    {
+        return $this->belongsTo(Role::class, 'role_id', 'role_id');
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class, 'client_id', 'user_id');
+    }
 }
